@@ -1,6 +1,16 @@
 # README #
 
-This README would normally document whatever steps are necessary to get your application up and running.
+To build PNC QFX Fixer, clone the repo and compile the source using Maven. The result will be an executable JAR file. 
+
+To run the fixer, run
+
+```
+#!java
+
+java -jar <fully qualified path to JAR file name> <fully qualified path to exported QFX file name>
+```
+
+PNC QFX Fixer will create a new QFX file with ".fixed" added before the extension. E.g. Fixing quickenExport.qfx will create a new file named quickenExport.fixed.qfx
 
 ### What is this repository for? ###
 
