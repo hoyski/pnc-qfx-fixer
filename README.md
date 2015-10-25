@@ -1,4 +1,6 @@
-# README #
+# PNC QFX Fixer Readme #
+
+PNC QFX Fixer corrects a bug with Quicken QFX files exported from PNC's website. The bug is that the same transactions often get different unique identifiers, or FITIDs, from one download to the next. The Fixer is a simple application that reads a QFX file and generates new FITIDs. The new IDs are based on the date, amount and payee name and are thus the same across files.
 
 To build PNC QFX Fixer, clone the repo and compile the source using Maven. The result will be an executable JAR file. 
 
@@ -12,28 +14,10 @@ java -jar <fully qualified path to JAR file name> <fully qualified path to expor
 
 PNC QFX Fixer will create a new QFX file with ".fixed" added before the extension. E.g. Fixing quickenExport.qfx will create a new file named quickenExport.fixed.qfx
 
-### What is this repository for? ###
+### Integration with Windows Explorer ###
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+Once the JAR file is built, edit the file WindowsRegistry\AssociatePncQfxFixer.reg. Change the paths to java.exe and the JAR file to match the paths on your machine then use regedit to import the file into the Windows registry. Now when you right click on a .QFX file in Windows Explorer you'll see the option "Apply PNC QFX Fixer".
 
-### How do I get set up? ###
+### Author ###
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
-
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+This program was written by Dave Hoy. All comments, questions and feedback are welcome at hoyski@gmail.com
