@@ -48,11 +48,30 @@ public class FixTest extends TestCase
 		PncQfxFixer fixer = new PncQfxFixer();
 
 		fixer.fix(inputReader, outputWriter);
-		
+
 		int numOutLines = writer.toString().split("\r\n|\r|\n").length;
 
 		assertEquals("Number of input lines not equal to number of output lines", numInLines, numOutLines);
 
 	}
+
+	public void testCreateOutputFilename()
+	{
+		String inFilename = "test.QFX";
+		String expectedOutFilename = "test.fixed.QFX";
+
+		assertEquals("createOutputFilename didn't create expected name", expectedOutFilename,
+				PncQfxFixer.createOutputFilename(inFilename));
+	}
+
+	public void testCreateOutputFilenameWithoutExtension()
+	{
+		String inFilename = "test";
+		String expectedOutFilename = "test.fixed";
+
+		assertEquals("createOutputFilename didn't create expected name", expectedOutFilename,
+				PncQfxFixer.createOutputFilename(inFilename));
+	}
+
 
 }
