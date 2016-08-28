@@ -12,7 +12,7 @@ To run the fixer, run
 java -jar <fully qualified path to JAR file name> <fully qualified path to exported QFX file name>
 ```
 
-PNC QFX Fixer will create a new QFX file with ".fixed" added before the extension. E.g. Fixing quickenExport.qfx will create a new file named quickenExport.fixed.qfx
+PNC QFX Fixer will create a new QFX file with ".fixed" added before the extension. E.g. Fixing <code>quickenExport.qfx</code> will create a new file named <code>quickenExport.fixed.qfx</code>.
 
 ### Integration with Windows Explorer ###
 
