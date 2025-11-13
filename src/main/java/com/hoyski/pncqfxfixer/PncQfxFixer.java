@@ -1,11 +1,6 @@
 package com.hoyski.pncqfxfixer;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -56,10 +51,10 @@ public class PncQfxFixer {
 
             fixer.fix(inReader, outWriter);
 
-            outWriter.flush();
-
             inReader.close();
             outWriter.close();
+
+            //renameInputFile(inputFilename);
 
             System.exit(0);
         } catch (Exception ex) {
@@ -191,5 +186,11 @@ public class PncQfxFixer {
             // No dot in the filename. Just add ".fixed" on the end
             return inputFile + ".fixed";
         }
+    }
+
+    public static void renameInputFile(String inputFilename) {
+        String newInputFilename = inputFilename + ".orig";
+        File inputFile = new File(inputFilename);
+        inputFile.renameTo(new File(newInputFilename));
     }
 }
